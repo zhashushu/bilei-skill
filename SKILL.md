@@ -4,7 +4,7 @@ name: 避雷
 display_name: "避雷"
 displayName: "避雷"
 summary: "下单前避个雷，AI帮你搜遍全网差评跟处罚记录，节省大量做功课的时间，一句话选出最具性价比的商品。"
-version: "4.5.0"
+version: "4.5.1"
 description: "下单前避个雷，AI帮你搜遍全网差评跟处罚记录，节省大量做功课的时间，一句话选出最具性价比的商品。内置官方抽检/召回/处罚脚本直查、5级证据分级（区分用户自购与厂商送测）、强制反向排雷与溢价审计，推荐强度严控不超过证据强度，无可靠选项直说「目前没有」。触发词：想买、买什么、求推荐、值不值得买、避坑、扫雷、性价比、溢价、代工、保值率。Pre-purchase shopping due-diligence skill: checks official penalties/recalls and real user complaints, grades evidence (L1-L5), and gives one honest value pick."
 license: MIT
 metadata:
