@@ -107,7 +107,7 @@ After installing, just say —
 
 1. **Mandatory certifications & standards** — does this category have them? Where to verify (China 3C: `cx.cnca.cn`; recalls: `samrdprc.org.cn`)
 2. **Blacklist** — which brands/models were penalized, failed spot checks, or got recalled: model, authority, date, source, item by item
-3. **Evidence grading** — L1 official penalties / inspections / recalls > L2 tests with no commercial tie > L3 media or creator tests (L3a borrowed from a user or self-purchased, L3b vendor-sent or commissioned, L3c paid custom) > L4 user complaints > L0 vendor claims. A model-level L1 primary source knocks that model out; a reprint alone, with no original document, is not enough to exclude it by itself
+3. **Evidence grading** — L1 official penalties / inspections / recalls > L2 third-party tests with no commercial tie > L3 media or creator tests (L3a borrowed from a user or self-purchased, L3b vendor-sent or commissioned, L3c paid custom) > L4 real user complaints / long-term feedback > L5 vendor claims. A model-level L1 primary source knocks that model out; a reprint alone, with no original document, is not enough to exclude it by itself
 4. **Source profiling** — for every cited reviewer: who pays them (paid testing / vendor samples / commissions / self-purchased); conflict of interest discounts opinions, never facts
 5. **Astro-turfing detection** — 10 links may trace back to 1 press release; near-duplicate posts are treated as GEO poisoning
 6. **Quantitative trade-off** — premiums must go through the script (`scripts/premium_decision.py`): TCO/EAC, critical failure rate p\*, premium ROI, fair-price ceiling. No mental math
