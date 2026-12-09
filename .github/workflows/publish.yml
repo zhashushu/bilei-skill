@@ -72,7 +72,7 @@ jobs:
             --slug bilei \
             --name "避雷.skill" \
             --version "$VERSION" \
-            --topics "避雷,反投毒,购物,选品,比价" \
+            --topics "避雷,购物,选品,比价,性价比" \
             --source-repo "${{ github.repository }}" \
             --source-commit "${{ github.sha }}" \
             --source-ref "${{ github.ref_name }}" \
