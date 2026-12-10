@@ -151,16 +151,31 @@ python3 scripts/premium_decision.py all --input case.json --format both
 
 ```
 bilei-skill/
-├── SKILL.md                        # 技能主文件（单 Agent，无编排依赖）
+├── SKILL.md                        # 技能主入口（6.6KB，默认 15 秒极速档 + 双档分流）
 ├── references/
-│   ├── source-credibility.md       # 证据等级 L1–L4、信源七类、投毒信号清单
+│   ├── deep-audit.md               # 深度审计流程（按需加载，含反锚定协议与完整四段式背调）
+│   ├── source-blocklist.md         # 三层信源漏斗与官方黑名单
+│   ├── source-credibility.md       # 证据等级 L1–L5、信源七类、投毒信号清单
 │   └── manufacturer-audit.md       # 制造商与供应链审计：生产模式、查询渠道、贴牌信号、代工厂打分
 └── scripts/
+    ├── official_lookup.py          # 官方国标/召回直查（支持 --timeout，极速档 3 秒熔断）
+    ├── custom_blocklist.py         # 用户自定义黑名单管理
     ├── premium_decision.py         # 溢价-风险对价计算器
-    └── check_update.py             # 版本自检（24h 缓存，失败静默）
+    └── check_update.py             # 版本自检（24h 缓存，仅点名触发）
 ```
 
 ## 更新日志
+
+### v5.0.0 · 2026-12-10
+
+**重构为「15 秒极速默认 + 按需反锚定深挖」双档架构，去黑话、破黑盒，兼顾普通用户秒出答案与大件完整背调。**
+
+| 变更 | 内容 |
+|---|---|
+| **零询问双档分流** | `SKILL.md` 从 22.6KB 瘦身至 6.6KB（-70.5%）；默认走 15–20 秒极速档（反向差评检索 + 三层信源漏斗 + 可购买性三件套），回复「深挖」再按需加载 `references/deep-audit.md` 跑 95 分全量背调 |
+| **深挖反锚定协议** | 解决多轮对话被上一轮结论带偏的问题：支持独立上下文的客户端盲测重跑，单会话客户端强制「红队打脸」扩池复核，发现硬伤直接在顶部高亮推翻速查版推荐 |
+| **破黑盒输出** | 去掉「GEO / L1-L5」等前端术语，直接呈现真实翻车来源/日期、淘汰热门款理由与到手 10 秒验货法 |
+| **召回快查 3 秒熔断** | `scripts/official_lookup.py` 新增 `--timeout` 参数，极速档并行 3 秒快查官方召回，命中一票否决、超时干净跳过绝不卡顿 |
 
 ### v4.5.0 · 2026-12-09
 
